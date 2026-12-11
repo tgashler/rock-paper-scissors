@@ -98,5 +98,5 @@ function endGame() {
     }
 }
 
-playGame();
-endGame();
+//playGame();
+//endGame();

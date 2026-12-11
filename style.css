@@ -1,0 +1,37 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Helvetica, sans-serif;
+}
+
+div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px;
+}
+
+.buttons {
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    flex: 1;
+    min-height: 200px;
+}
+
+.displayScore {
+    font-size: 150px;
+    padding-inline: 20px;
+    border: 1px;
+    border-style: dashed;
+    margin: 12px;
+}
+
+.scores {
+    flex-direction: column;
+    margin-left: 0;
+    margin-right: 0;
+}
