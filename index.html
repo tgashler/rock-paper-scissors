@@ -9,25 +9,37 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="background">
     <div>
-        <h1>Win. Or Die.</h1>
+        <h1>Pick One</h1>
     </div>
+
     <div class="scoreboard">
         <div class="scores">
-            <p id="playerDisplayScore" class="displayScore">0</p>
+            <div class="animContainer">
+                <video class="anim" src="/assets/image-sequence.mp4" preload="auto"></video>
+            </div>
             <p>You</p>
         </div>
         <div class="scores">
-            <p id="computerDisplayScore" class="displayScore">0</p>
+            <div class="animContainer">
+                <video class="anim" src="/assets/image-sequence.mp4" preload="auto"></video>
+            </div>
             <p>Computer</p>
         </div>
     </div>
     <div class="buttons">
-        <button class="btnR">Rock</button>
-        <button class="btnP">Paper</button>
-        <button class="btnS">Scissors</button>
+        <button class="btnR">🪨</button>
+        <button class="btnP">📄</button>
+        <button class="btnS">✂️</button>
     </div>
+    <p class="battleRockLeft">
+        🪨
+    </p>
+    <p class="battleRockRight">
+        🪨
+    </p>
+
 </body>
 
 </html>

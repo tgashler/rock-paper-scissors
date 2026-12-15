@@ -1,6 +1,48 @@
 let humanScore = 0;
 let computerScore = 0;
 let roundNum = 0;
+let rockChoice = document.querySelector(".btnR");
+let paperChoice = document.querySelector(".btnP");
+let scissorsChoice = document.querySelector(".btnS");
+let computerScoreDisplay = document.querySelector("#computerDisplayScore");
+let humanScoreDisplay = document.querySelector("#humanDisplayScore");
+let humanChoice;
+let targetFrame = 0;
+
+const battleRockLeft = document.querySelector(".battleRockLeft")
+const battleRockRight = document.querySelector(".battleRockRight")
+const buttons = document.querySelector(".buttons")
+const anim = document.querySelector(".anim")
+
+
+function frameCheck(now, info) {
+    const frame = Math.round(info.mediaTime * 24);
+    if (frame >= targetFrame) {
+        anim.pause();
+    }
+    console.log(frame);
+    anim.requestVideoFrameCallback(frameCheck);
+
+}
+
+scissorsChoice.addEventListener("click", () => {
+    targetFrame += 11.5;
+    anim.play();
+    anim.requestVideoFrameCallback(frameCheck);
+    humanChoice = "scissors";
+    playRound(humanChoice, getComputerChoice());
+})
+
+rockChoice.addEventListener("click", () => {
+    humanChoice = "rock";
+    playRound(humanChoice, getComputerChoice());
+})
+
+paperChoice.addEventListener("click", () => {
+    humanChoice = "paper";
+    playRound(humanChoice, getComputerChoice());
+})
+
 
 function getComputerChoice() {
     const randomNumber = Math.floor(Math.random() * 3);
@@ -16,22 +58,28 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    humanSelectionHigh = prompt("Pick one");
-    humanSelection = humanSelectionHigh.toLowerCase();
 
-    if (humanSelection === "rock") {
-        return ("rock");
-    }
-    else if (humanSelection === "paper") {
-        return ("paper");
-    }
-    else if (humanSelection === "scissors") {
-        return ("scissors");
-    }
-}
 
 function playRound(humanChoice, computerChoice) {
+    buttons.classList.add("bounce-away");
+    setTimeout(() => {
+        battleRockLeft.classList.add("bounceUp");
+        battleRockRight.classList.add("bounceUp");
+    }, 300);
+    setTimeout(() => {
+        battleRockLeft.textContent = "📄";
+        battleRockRight.textContent = "📄";
+    }, 1200);
+    setTimeout(() => {
+        battleRockLeft.textContent = "✂️";
+        battleRockRight.textContent = "✂️";
+    }, 2000);
+    setTimeout(() => {
+    }, 2800);
+        setTimeout(() => {
+        
+    }, 3600);
+    
     let humanWinRound = false;
     roundNum++;
 
@@ -63,33 +111,17 @@ function playRound(humanChoice, computerChoice) {
         computerScore++;
         alert(`You LOSE Your ${humanChoice} lost to ${computerChoice}`)
     }
-    showScore();
+    computerScoreDisplay.textContent = computerScore;
+    humanScoreDisplay.textContent = humanScore;
+    console.log(humanScore);
     return;
-}
-
-function showScore() {
-    alert("You have a score of " + humanScore);
-    alert("Your opp has a score of " + computerScore);
-    alert(`You get to play ${5 - roundNum} more rounds`)
-}
-
-function playGame() {
-    let keepGoing = true;
-    while (keepGoing === true) {
-        playRound(getHumanChoice(), getComputerChoice());
-
-        if (roundNum === 5) {
-            keepGoing = false;
-        }
-    }
-
 }
 
 function endGame() {
     if (computerScore > humanScore) {
         alert("YOU SUCK YOU LOSE");
     }
-    
+
     else if (computerScore === humanScore) {
         alert("BORING its a tie")
     }
